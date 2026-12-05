@@ -307,6 +307,16 @@ h2 {
   font-weight: 600;
 }
 
+.app-card .app-lead {
+  color: var(--text-primary);
+  font-size: 1.0625rem;
+}
+
+.app-card .app-size {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+}
+
 .app-links {
   display: flex;
   flex-wrap: wrap;
