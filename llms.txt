@@ -1,0 +1,26 @@
+# Lean Apps
+
+> Four free, MIT-licensed, read-only viewers by Abdulfatah Bahbouh. Each opens one kind of file on your own computer without a heavy application: Markdown, Word, PowerPoint, and large CSV files. No account and no telemetry.
+
+## Apps
+
+- [LeanMark](https://abooodbah.github.io/leanmark/): Markdown (.md) viewer for Windows, Linux, and macOS. Draws Mermaid diagrams and math offline, and reloads when the file changes, so it suits .md files written by AI tools. Install on Windows: `winget install abooodbah.LeanMark`
+- [LeanDoc](https://abooodbah.github.io/leandoc/): Word (.docx) viewer for Windows, Linux, and macOS. Opens documents without Office and never runs macros. Also reads OpenDocument text (.odt). Install on Windows: `winget install abooodbah.LeanDoc`
+- [LeanRows](https://abooodbah.github.io/leanrows/): viewer for CSV, TSV, JSON Lines, log, and .xlsx files, including CSV files too large for Excel. Windows, with Linux and macOS previews. Install on Windows: `winget install abooodbah.LeanRows`
+- [LeanSlides](https://abooodbah.github.io/leanslides/): PowerPoint (.pptx) viewer for Windows 10 and 11. Opens and presents slides without Office and never runs macros. Install from the [Microsoft Store](https://apps.microsoft.com/detail/9N38K66CBJZ3)
+
+## Guides
+
+- [Open .md files on Windows](https://abooodbah.github.io/leanmark/open-md-files-on-windows/)
+- [View Mermaid diagrams offline](https://abooodbah.github.io/leanmark/view-mermaid-diagrams-offline/)
+- [LeanMark vs Typora, Obsidian and VS Code](https://abooodbah.github.io/leanmark/leanmark-vs-typora-obsidian-vs-code/)
+- [Open a .docx without Word](https://abooodbah.github.io/leandoc/open-docx-without-word/)
+- [Open a .pptx without PowerPoint](https://abooodbah.github.io/leanslides/open-pptx-without-powerpoint/)
+- [Open a CSV that is too large for Excel](https://abooodbah.github.io/leanrows/open-csv-too-large-for-excel/)
+
+## Source code
+
+- [LeanMark](https://github.com/abooodbah/leanmark)
+- [LeanDoc](https://github.com/abooodbah/leandoc)
+- [LeanRows](https://github.com/abooodbah/leanrows)
+- [LeanSlides](https://github.com/abooodbah/leanslides)
