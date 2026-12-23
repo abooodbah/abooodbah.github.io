@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -6,16 +6,16 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e0d0b" media="(prefers-color-scheme: dark)">
-  <title>Lean Apps: free offline viewers for Word, PowerPoint, CSV and Markdown</title>
-  <meta name="description" content="Four small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanRows for huge CSV files, LeanMark for Markdown. Read-only, offline, no telemetry.">
+  <title>Lean Apps: free viewers for Word, PowerPoint, EPUB, CSV and Markdown</title>
+  <meta name="description" content="Five small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanBook for EPUB books, LeanRows for huge CSV files, LeanMark for Markdown. Read-only, offline, no telemetry.">
   <link rel="canonical" href="https://abooodbah.github.io/">
   <link rel="icon" href="assets/leandoc-icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Lean Apps: free offline viewers for Word, PowerPoint, CSV and Markdown">
-  <meta property="og:description" content="Four small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanRows for huge CSV files, LeanMark for Markdown. Read-only, offline, no telemetry.">
+  <meta property="og:title" content="Lean Apps: free viewers for Word, PowerPoint, EPUB, CSV and Markdown">
+  <meta property="og:description" content="Five small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanBook for EPUB books, LeanRows for huge CSV files, LeanMark for Markdown. Read-only, offline, no telemetry.">
   <meta property="og:url" content="https://abooodbah.github.io/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -25,7 +25,7 @@
     "name": "Lean Apps",
     "alternateName": "Lean Apps Studio",
     "url": "https://abooodbah.github.io/",
-    "description": "Four small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanRows for huge CSV files, LeanMark for Markdown.",
+    "description": "Five small, MIT-licensed desktop viewers: LeanDoc for Word documents, LeanSlides for PowerPoint presentations, LeanBook for EPUB books, LeanRows for huge CSV files, LeanMark for Markdown.",
     "author": {"@type": "Person", "name": "Abdulfatah Bahbouh", "url": "https://github.com/abooodbah"}
   }
   </script>
@@ -50,8 +50,8 @@
         <p class="eyebrow">Lean Apps</p>
         <h1>Small, offline viewers for local files</h1>
         <p class="hero-lead">
-          Four read-only desktop apps that open a Word document, a slide deck,
-          a huge CSV file, or a Markdown file without the heavy application
+          Five read-only desktop apps that open a Word document, a slide deck,
+          an EPUB book, a huge CSV file, or a Markdown file without the heavy application
           that usually comes with it. Each is MIT licensed and free.
         </p>
       </div>
@@ -110,7 +110,7 @@
           <li class="app-card">
             <div class="app-name">
               <img src="assets/leanslides-icon.svg" width="40" height="40" alt="">
-              <h3><a href="https://abooodbah.github.io/leanslides/">LeanSlides: PowerPoint (.pptx) viewer for Windows</a></h3>
+              <h3><a href="https://abooodbah.github.io/leanslides/">LeanSlides: PowerPoint (.pptx) viewer for Windows, with a macOS preview</a></h3>
             </div>
             <p>Shows <code>.pptx</code> slides and presents them full screen. Macros never run and nothing the file points to is fetched.</p>
             <p class="app-fact">About 115 ms to a visible window</p>
@@ -120,6 +120,21 @@
               <a href="https://abooodbah.github.io/leanslides/">Website</a>
               <a href="https://apps.microsoft.com/detail/9N38K66CBJZ3">Microsoft Store</a>
               <a href="https://github.com/abooodbah/leanslides">Source</a>
+            </p>
+          </li>
+          <li class="app-card">
+            <div class="app-name">
+              <img src="assets/leanbook-icon.svg" width="40" height="40" alt="">
+              <h3><a href="https://abooodbah.github.io/leanbook/">LeanBook: EPUB reader for Windows and Linux</a></h3>
+            </div>
+            <p>Opens <code>.epub</code> books and remembers your place. Scripts in a book never run and nothing it points to is fetched.</p>
+            <p class="app-fact">About 52 ms to a visible window on a Windows CI runner</p>
+            <p class="app-size">Windows ZIP, 0.9 MB</p>
+            <pre><code>choco install leanbook</code></pre>
+            <p class="app-links">
+              <a href="https://abooodbah.github.io/leanbook/">Website</a>
+              <a href="https://apps.microsoft.com/detail/9NZZJ07BGFM6">Microsoft Store</a>
+              <a href="https://github.com/abooodbah/leanbook">Source</a>
             </p>
           </li>
         </ul>
@@ -140,50 +155,57 @@
                 <th scope="col">LeanRows</th>
                 <th scope="col">LeanMark</th>
                 <th scope="col">LeanSlides</th>
+                <th scope="col">LeanBook</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Microsoft Store (signed by Microsoft)</th>
-                <td><a href="https://apps.microsoft.com/detail/9NSM04BJL6F6">9NSM04BJL6F6</a></td>
-                <td><a href="https://apps.microsoft.com/detail/9NMV8GKJXSN0">9NMV8GKJXSN0</a></td>
-                <td><a href="https://apps.microsoft.com/detail/9MSS4WKJ22ZV">9MSS4WKJ22ZV</a></td>
-                <td><a href="https://apps.microsoft.com/detail/9N38K66CBJZ3">9N38K66CBJZ3</a></td>
+                <td data-label="LeanDoc"><a href="https://apps.microsoft.com/detail/9NSM04BJL6F6">9NSM04BJL6F6</a></td>
+                <td data-label="LeanRows"><a href="https://apps.microsoft.com/detail/9NMV8GKJXSN0">9NMV8GKJXSN0</a></td>
+                <td data-label="LeanMark"><a href="https://apps.microsoft.com/detail/9MSS4WKJ22ZV">9MSS4WKJ22ZV</a></td>
+                <td data-label="LeanSlides"><a href="https://apps.microsoft.com/detail/9N38K66CBJZ3">9N38K66CBJZ3</a></td>
+                <td data-label="LeanBook"><a href="https://apps.microsoft.com/detail/9NZZJ07BGFM6">9NZZJ07BGFM6</a></td>
               </tr>
               <tr>
                 <th scope="row">winget</th>
-                <td><code>abooodbah.LeanDoc</code></td>
-                <td><code>abooodbah.LeanRows</code></td>
-                <td><code>abooodbah.LeanMark</code></td>
-                <td>In review</td>
+                <td data-label="LeanDoc"><code>abooodbah.LeanDoc</code></td>
+                <td data-label="LeanRows"><code>abooodbah.LeanRows</code></td>
+                <td data-label="LeanMark"><code>abooodbah.LeanMark</code></td>
+                <td data-label="LeanSlides">In review</td>
+                <td data-label="LeanBook">In review</td>
               </tr>
               <tr>
                 <th scope="row">Chocolatey</th>
-                <td><code>choco install leandoc</code></td>
-                <td><code>choco install leanrows</code></td>
-                <td><code>choco install leanmark</code></td>
-                <td>In moderation</td>
+                <td data-label="LeanDoc"><code>choco install leandoc</code></td>
+                <td data-label="LeanRows"><code>choco install leanrows</code></td>
+                <td data-label="LeanMark"><code>choco install leanmark</code></td>
+                <td data-label="LeanSlides"><code>choco install leanslides</code></td>
+                <td data-label="LeanBook"><code>choco install leanbook</code></td>
               </tr>
               <tr>
                 <th scope="row">Scoop</th>
-                <td><code>lean/leandoc</code></td>
-                <td><code>lean/leanrows</code></td>
-                <td><code>lean/leanmark</code></td>
-                <td><code>lean/leanslides</code></td>
+                <td data-label="LeanDoc"><code>lean/leandoc</code></td>
+                <td data-label="LeanRows"><code>lean/leanrows</code></td>
+                <td data-label="LeanMark"><code>lean/leanmark</code></td>
+                <td data-label="LeanSlides"><code>lean/leanslides</code></td>
+                <td data-label="LeanBook"><code>lean/leanbook</code></td>
               </tr>
               <tr>
                 <th scope="row">Homebrew (macOS)</th>
-                <td><code>abooodbah/tap/leandoc</code></td>
-                <td><code>abooodbah/tap/leanrows</code></td>
-                <td><code>abooodbah/tap/leanmark</code></td>
-                <td>Windows only</td>
+                <td data-label="LeanDoc"><code>abooodbah/tap/leandoc</code></td>
+                <td data-label="LeanRows"><code>abooodbah/tap/leanrows</code></td>
+                <td data-label="LeanMark"><code>abooodbah/tap/leanmark</code></td>
+                <td data-label="LeanSlides"><code>abooodbah/tap/leanslides</code> (preview)</td>
+                <td data-label="LeanBook">No macOS build</td>
               </tr>
               <tr>
                 <th scope="row">GitHub Releases</th>
-                <td><a href="https://github.com/abooodbah/leandoc/releases/latest">Windows, Linux, macOS</a></td>
-                <td><a href="https://github.com/abooodbah/leanrows/releases/latest">Windows, Linux, macOS</a></td>
-                <td><a href="https://github.com/abooodbah/leanmark/releases/latest">Windows, Linux, macOS</a></td>
-                <td><a href="https://github.com/abooodbah/leanslides/releases/latest">Windows</a></td>
+                <td data-label="LeanDoc"><a href="https://github.com/abooodbah/leandoc/releases/latest">Windows, Linux, macOS</a></td>
+                <td data-label="LeanRows"><a href="https://github.com/abooodbah/leanrows/releases/latest">Windows, Linux, macOS</a></td>
+                <td data-label="LeanMark"><a href="https://github.com/abooodbah/leanmark/releases/latest">Windows, Linux, macOS</a></td>
+                <td data-label="LeanSlides"><a href="https://github.com/abooodbah/leanslides/releases/latest">Windows, macOS preview</a></td>
+                <td data-label="LeanBook"><a href="https://github.com/abooodbah/leanbook/releases/latest">Windows, Linux</a></td>
               </tr>
             </tbody>
           </table>
@@ -235,11 +257,11 @@ scoop install lean/leanrows</code></pre>
 
     <section class="section" id="common" aria-labelledby="common-heading">
       <div class="container">
-        <p class="eyebrow">What the four have in common</p>
+        <p class="eyebrow">What the five have in common</p>
         <h2 id="common-heading">Read the file, change nothing</h2>
         <ul class="common-list">
           <li><strong>Read-only.</strong> None of them edits or saves the file it opens.</li>
-          <li><strong>Offline.</strong> Their own code makes no network requests. LeanDoc, LeanMark and LeanSlides draw pages with the system web runtime, which may contact its vendor on its own; LeanRows is a plain Win32 app.</li>
+          <li><strong>Offline.</strong> Their own code makes no network requests. LeanDoc, LeanMark, LeanSlides and LeanBook draw pages with the system web runtime, which may contact its vendor on its own; LeanRows is a plain Win32 app.</li>
           <li><strong>No telemetry.</strong> No account and no tracking.</li>
           <li><strong>MIT licensed.</strong> The source of each app is on GitHub.</li>
         </ul>
