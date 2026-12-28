@@ -475,3 +475,13 @@ thead th {
   margin: var(--space-4) 0 0;
   padding-left: 1.25rem;
 }
+
+/* Star link under the download buttons */
+.app-card .star-line {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.app-card .star-line a {
+  color: var(--accent);
+}
