@@ -1,0 +1,52 @@
+name: Store page text
+
+# Shared by the Lean Apps. Puts the search terms and new languages of the
+# calling app's store/listing-text.json on its Microsoft Store page.
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "check changes nothing; publish sends the text to certification."
+        required: true
+        type: string
+      product_id:
+        description: The app's Store ID.
+        required: true
+        type: string
+    secrets:
+      AZURE_AD_TENANT_ID:
+        required: true
+      AZURE_AD_APPLICATION_CLIENT_ID:
+        required: true
+      AZURE_AD_APPLICATION_SECRET:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  text:
+    name: Store page text
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+          persist-credentials: false
+
+      - uses: actions/checkout@v7
+        with:
+          repository: abooodbah/abooodbah.github.io
+          path: shared
+          persist-credentials: false
+
+      - name: Update the Store page
+        env:
+          MODE: ${{ inputs.mode }}
+          PRODUCT_ID: ${{ inputs.product_id }}
+          TENANT_ID: ${{ secrets.AZURE_AD_TENANT_ID }}
+          CLIENT_ID: ${{ secrets.AZURE_AD_APPLICATION_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.AZURE_AD_APPLICATION_SECRET }}
+        run: python -I shared/.github/scripts/store-listing-text.py "$MODE" app/store/listing-text.json
