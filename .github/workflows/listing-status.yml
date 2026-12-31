@@ -1,0 +1,25 @@
+name: Listing status
+
+# Keeps the "Listing status" issue current: which list requests wait, which
+# need an answer, and whether listed entries still have working links.
+
+on:
+  schedule:
+    - cron: "23 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: listing-status
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/listing-status.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
