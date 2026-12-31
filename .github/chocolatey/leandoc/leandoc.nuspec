@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>leandoc</id>
+    <version>0.8.0</version>
+    <owners>Abdulfatah Bahbouh</owners>
+    <title>LeanDoc Word Viewer</title>
+    <authors>Abdulfatah Bahbouh</authors>
+    <projectUrl>https://abooodbah.github.io/leandoc/</projectUrl>
+    <iconUrl>https://abooodbah.github.io/leandoc/assets/leandoc-icon.png</iconUrl>
+    <copyright>2026 Abdulfatah Bahbouh</copyright>
+    <licenseUrl>https://github.com/abooodbah/leandoc/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/abooodbah/leandoc</projectSourceUrl>
+    <docsUrl>https://github.com/abooodbah/leandoc/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/abooodbah/leandoc/issues</bugTrackerUrl>
+    <tags>leandoc word-viewer docx-viewer docx-reader docx word document viewer reader portable foss</tags>
+    <summary>Word document (.docx) viewer: read-only, never runs macros, never fetches what the document points to</summary>
+    <description><![CDATA[LeanDoc is a focused, read-only viewer for Word documents. It opens .docx files in page view or reading view using the system WebView2 runtime rather than a bundled browser. It never runs macros and never fetches remote templates or images that a document points to, and a quiet bar lists content it does not display. One button hands the file to Word, LibreOffice, or the default editor.
+
+The package also adds `leandoc-inspect`, a command-line tool that prints a file's kind, feature counts, and headings.
+
+## Notes
+
+- LeanDoc needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and current Windows 10. If it is missing, install the `webview2-runtime` package.
+- Settings (theme, view and recent files) are stored in the registry under `HKCU\Software\LeanDoc`, and the WebView2 profile under `%LOCALAPPDATA%\LeanDoc`. Uninstalling the package leaves both in place.
+- The Windows build is not code signed. The package checks the SHA-256 of the release ZIP before extracting it.
+- The package does not change file associations. Use Open with, or Windows Default Apps, to open files with LeanDoc.
+]]></description>
+    <releaseNotes>https://github.com/abooodbah/leandoc/releases/tag/v0.8.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

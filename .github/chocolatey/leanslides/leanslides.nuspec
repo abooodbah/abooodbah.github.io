@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>leanslides</id>
+    <version>0.4.0</version>
+    <owners>Abdulfatah Bahbouh</owners>
+    <title>LeanSlides</title>
+    <authors>Abdulfatah Bahbouh</authors>
+    <projectUrl>https://abooodbah.github.io/leanslides/</projectUrl>
+    <iconUrl>https://abooodbah.github.io/leanslides/assets/leanslides-icon.png</iconUrl>
+    <copyright>2026 Abdulfatah Bahbouh</copyright>
+    <licenseUrl>https://github.com/abooodbah/leanslides/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/abooodbah/leanslides</projectSourceUrl>
+    <docsUrl>https://github.com/abooodbah/leanslides/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/abooodbah/leanslides/issues</bugTrackerUrl>
+    <tags>leanslides pptx-viewer presentation-viewer slide-viewer pptx ppsx slideshow viewer reader portable foss</tags>
+    <summary>Presentation (.pptx) viewer: read-only, never runs macros, never fetches what a deck links to</summary>
+    <description><![CDATA[LeanSlides is a read-only viewer for presentations. It opens .pptx, .ppsx and .potx files, and macro-enabled .pptm, .ppsm and .potm files without running their macros, using the system WebView2 runtime rather than a bundled browser. It shows slide thumbnails, fits or zooms the slide, presents full screen with F5, shows speaker notes, finds text across all slides, and opens several files as tabs. Macros, OLE objects and ActiveX controls never run, and linked pictures, videos and objects are never fetched; charts, SmartArt and video show the picture the file stores, or a labelled box.
+
+The package also adds `leanslides-inspect`, a command-line tool that prints what LeanSlides reads from a presentation as JSON.
+
+## Notes
+
+- LeanSlides needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and current Windows 10. If it is missing, install the `webview2-runtime` package.
+- Settings (theme, language and recent files) are stored in the registry under `HKCU\Software\LeanSlides`, and the WebView2 profile and the reading positions (hashes and slide numbers) under `%LOCALAPPDATA%\LeanSlides`. Uninstalling the package leaves both in place.
+- The Windows build is not code signed. The package checks the SHA-256 of the release ZIP before extracting it.
+- The package does not change file associations. Use Open with, or Windows Default Apps, to open files with LeanSlides.
+]]></description>
+    <releaseNotes>https://github.com/abooodbah/leanslides/releases/tag/v0.4.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>leanmark</id>
+    <version>0.14.0</version>
+    <owners>Abdulfatah Bahbouh</owners>
+    <title>LeanMark Markdown Viewer</title>
+    <authors>Abdulfatah Bahbouh</authors>
+    <projectUrl>https://abooodbah.github.io/leanmark/</projectUrl>
+    <iconUrl>https://abooodbah.github.io/leanmark/assets/leanmark-icon.png</iconUrl>
+    <copyright>2026 Abdulfatah Bahbouh</copyright>
+    <licenseUrl>https://github.com/abooodbah/leanmark/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/abooodbah/leanmark</projectSourceUrl>
+    <docsUrl>https://github.com/abooodbah/leanmark/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/abooodbah/leanmark/issues</bugTrackerUrl>
+    <tags>leanmark markdown markdown-viewer md md-viewer mermaid viewer offline reader portable foss</tags>
+    <summary>Markdown viewer and MD viewer for .md files, with Mermaid diagrams rendered offline. Read-only.</summary>
+    <description><![CDATA[LeanMark is a focused, read-only Markdown viewer. It renders GitHub-flavored Markdown, local images and Mermaid diagrams entirely offline using the system WebView2 runtime rather than a bundled Chromium. Raw HTML is disabled, a strict Content Security Policy is enforced, and remote content is blocked.
+
+## Notes
+
+- LeanMark needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and current Windows 10. If it is missing, install the `webview2-runtime` package.
+- Settings (theme, zoom, text width and language) are stored in the registry under `HKCU\Software\LeanMark`, and the WebView2 profile under `%LOCALAPPDATA%\LeanMark`. Uninstalling the package leaves both in place.
+- The Windows build is not code signed. The package checks the SHA-256 of the release ZIP before extracting it.
+- The package does not change file associations. Use Open with, or Windows Default Apps, to open files with LeanMark.
+]]></description>
+    <releaseNotes>https://github.com/abooodbah/leanmark/releases/tag/v0.14.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

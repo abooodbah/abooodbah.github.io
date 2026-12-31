@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>leanbook</id>
+    <version>0.3.0</version>
+    <owners>Abdulfatah Bahbouh</owners>
+    <title>LeanBook</title>
+    <authors>Abdulfatah Bahbouh</authors>
+    <projectUrl>https://github.com/abooodbah/leanbook</projectUrl>
+    <iconUrl>https://raw.githubusercontent.com/abooodbah/leanbook/main/brand/leanbook-icon-256.png</iconUrl>
+    <copyright>2026 Abdulfatah Bahbouh</copyright>
+    <licenseUrl>https://github.com/abooodbah/leanbook/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/abooodbah/leanbook</projectSourceUrl>
+    <docsUrl>https://github.com/abooodbah/leanbook/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/abooodbah/leanbook/issues</bugTrackerUrl>
+    <tags>leanbook epub epub-reader ebook-reader ebook reader viewer portable foss</tags>
+    <summary>EPUB reader: read-only, offline, remembers your place, never runs scripts from a book</summary>
+    <description><![CDATA[LeanBook is a small, read-only EPUB reader. It opens EPUB 2 and EPUB 3 books without DRM, shows one chapter at a time with the contents beside it, and remembers where you stopped in each book, even when the file is moved or renamed. It has a scrolling view and a paged view with one or two columns, Back after a link or a footnote, several books as tabs, text size, line spacing, page width and font settings, bookmarks, five themes, and Find across the whole book. Right-to-left books and vertical Japanese text run in the direction the book asks for. The interface is in English, Simplified Chinese, Japanese and Russian.
+
+Every book is treated as untrusted: scripts in a book never run, and nothing a book points to is fetched. LeanBook uses the system WebView2 runtime rather than a bundled browser.
+
+The package also adds `leanbook-inspect`, a command-line tool that prints what LeanBook reads from a book as JSON.
+
+## Notes
+
+- LeanBook needs the Microsoft Edge WebView2 Runtime, which ships with Windows 11 and current Windows 10. If it is missing, install the `webview2-runtime` package.
+- Settings are stored in the registry under `HKCU\Software\LeanBook`, and the reading places, the bookmarks and the WebView2 profile under `%LOCALAPPDATA%\LeanBook`. Uninstalling the package leaves both in place.
+- The Windows build is not code signed. The package checks the SHA-256 of the release ZIP before extracting it.
+- The package does not change file associations. Use Open with, or Windows Default Apps, to open .epub files with LeanBook.
+]]></description>
+    <releaseNotes>https://github.com/abooodbah/leanbook/releases/tag/v0.3.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>leanrows</id>
+    <version>0.12.0</version>
+    <owners>Abdulfatah Bahbouh</owners>
+    <title>LeanRows CSV Viewer</title>
+    <authors>Abdulfatah Bahbouh</authors>
+    <projectUrl>https://abooodbah.github.io/leanrows/</projectUrl>
+    <iconUrl>https://abooodbah.github.io/leanrows/assets/leanrows-icon.png</iconUrl>
+    <copyright>2026 Abdulfatah Bahbouh</copyright>
+    <licenseUrl>https://github.com/abooodbah/leanrows/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/abooodbah/leanrows</projectSourceUrl>
+    <docsUrl>https://github.com/abooodbah/leanrows/blob/main/README.md</docsUrl>
+    <bugTrackerUrl>https://github.com/abooodbah/leanrows/issues</bugTrackerUrl>
+    <tags>leanrows csv-viewer large-csv csv tsv tsv-viewer jsonl ndjson log-viewer large-files viewer portable foss</tags>
+    <summary>Large CSV viewer: read-only viewer for very large CSV, TSV, JSONL and log files</summary>
+    <description><![CDATA[LeanRows is a native, read-only Windows viewer for large row-oriented files. It indexes the file progressively and materializes only the rows in the current viewport, so peak memory is governed by window size rather than file size. Open files share one window as tabs. Supports CSV, TSV, JSONL, NDJSON, log and plain text, sorts a whole file by any column, with quote-aware record boundaries across read blocks. No telemetry, and no network access except an optional update check that is off by default.
+
+## Notes
+
+- The appearance and language settings are stored in the registry under `HKCU\Software\LeanRows`, and a folder under `%LOCALAPPDATA%\LeanRows` for search and sort scratch files and for the row and column where you stopped in each file (numbers and hashes only). Uninstalling the package leaves both in place.
+- The Windows build is not code signed. The package checks the SHA-256 of the release ZIP before extracting it.
+- The package does not change file associations. Use Open with, or Windows Default Apps, to open files with LeanRows.
+]]></description>
+    <releaseNotes>https://github.com/abooodbah/leanrows/releases/tag/v0.12.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

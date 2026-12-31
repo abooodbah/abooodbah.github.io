@@ -1,0 +1,222 @@
+name: Release on version change
+
+# Shared by the Lean Apps. Each repo calls it on every push to main. It does
+# nothing until the version file holds a version that has no tag yet. Then it
+# tags main, waits for the release build, publishes the GitHub release and
+# sends it on. A release needs docs/releases/vX.Y.Z.md in the same merge.
+
+on:
+  workflow_call:
+    inputs:
+      version_file:
+        description: package.json, Cargo.toml or app/build.gradle.kts
+        required: true
+        type: string
+      build:
+        description: Workflows to run on the tag and wait for, such as "build.yml"
+        required: true
+        type: string
+      publish:
+        description: One per line, "workflow.yml input=value ...", run after the release is out
+        required: false
+        type: string
+        default: ""
+      whats_new:
+        description: A What's new file that must be for this version, such as store/whats-new.json
+        required: false
+        type: string
+        default: ""
+      draft_first:
+        description: Create the draft release here, for builds that attach to an existing one
+        required: false
+        type: boolean
+        default: false
+      prerelease:
+        required: false
+        type: boolean
+        default: false
+      winget_id:
+        required: false
+        type: string
+        default: ""
+      choco_id:
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      version: ${{ steps.version.outputs.new }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Read the version
+        id: version
+        env:
+          FILE: ${{ inputs.version_file }}
+          WHATS_NEW: ${{ inputs.whats_new }}
+        run: |
+          set -euo pipefail
+          case "$FILE" in
+            *package.json) version=$(jq -r .version "$FILE") ;;
+            *Cargo.toml) version=$(grep -m1 -E '^version *= *"' "$FILE" | cut -d'"' -f2) ;;
+            *gradle.kts) version=$(grep -m1 -E 'versionName *= *"' "$FILE" | cut -d'"' -f2) ;;
+            *) echo "::error::Unknown version file $FILE"; exit 1 ;;
+          esac
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Not a version: $version"; exit 1; }
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already tagged; nothing to release."
+            exit 0
+          fi
+          [[ -f "docs/releases/v$version.md" ]] || { echo "::error::Add docs/releases/v$version.md to release $version."; exit 1; }
+          if [[ -n "$WHATS_NEW" && "$(jq -r .version "$WHATS_NEW" 2>/dev/null)" != "$version" ]]; then
+            echo "::error::$WHATS_NEW is not for $version."; exit 1
+          fi
+          echo "new=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Tag main
+        if: steps.version.outputs.new != ''
+        env:
+          TAG: v${{ steps.version.outputs.new }}
+        run: |
+          git config user.name "Abdulfatah Bahbouh"
+          git config user.email "60443686+abooodbah@users.noreply.github.com"
+          git tag -a "$TAG" -m "${GITHUB_REPOSITORY#*/} $TAG"
+          git push origin "refs/tags/$TAG"
+
+      - name: Create the draft release
+        if: steps.version.outputs.new != '' && inputs.draft_first
+        env:
+          TAG: v${{ steps.version.outputs.new }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          notes="docs/releases/$TAG.md"
+          flags=()
+          [[ "$PRERELEASE" == true ]] && flags+=(--prerelease)
+          tail -n +2 "$notes" > "$RUNNER_TEMP/body.md"
+          gh release create "$TAG" --draft --title "$(head -n1 "$notes" | sed 's/^# *//')" \
+            --notes-file "$RUNNER_TEMP/body.md" "${flags[@]}"
+
+      - name: Run the release build and wait for it
+        if: steps.version.outputs.new != ''
+        env:
+          TAG: v${{ steps.version.outputs.new }}
+          BUILD: ${{ inputs.build }}
+          NEEDS_TAG: ${{ inputs.draft_first }}
+        run: |
+          set -euo pipefail
+          runs=()
+          for workflow in $BUILD; do
+            fields=()
+            [[ "$NEEDS_TAG" == true ]] && fields+=(-f "tag=$TAG")
+            gh workflow run "$workflow" --ref "$TAG" "${fields[@]}"
+            id=""
+            for _ in $(seq 1 30); do
+              sleep 10
+              id=$(gh run list --workflow "$workflow" --branch "$TAG" --event workflow_dispatch -L 1 --json databaseId --jq '.[0].databaseId // empty')
+              [[ -n "$id" ]] && break
+            done
+            [[ -n "$id" ]] || { echo "::error::$workflow did not start."; exit 1; }
+            runs+=("$id")
+          done
+          for id in "${runs[@]}"; do
+            gh run watch "$id" --interval 60 --exit-status >/dev/null
+          done
+
+      - name: Publish the release
+        if: steps.version.outputs.new != ''
+        env:
+          TAG: v${{ steps.version.outputs.new }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          if [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]; then
+            flags=(--draft=false)
+            [[ "$PRERELEASE" == true ]] || flags+=(--latest)
+            gh release edit "$TAG" "${flags[@]}"
+          fi
+
+      - name: Send it to the stores
+        if: steps.version.outputs.new != '' && inputs.publish != ''
+        env:
+          TAG: v${{ steps.version.outputs.new }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          while read -r workflow args; do
+            [[ -n "$workflow" ]] || continue
+            fields=(-f "tag=$TAG")
+            for pair in $args; do fields+=(-f "$pair"); done
+            gh workflow run "$workflow" --ref "$TAG" "${fields[@]}"
+          done <<< "$PUBLISH"
+
+  winget:
+    name: winget
+    needs: release
+    if: needs.release.outputs.version != '' && inputs.winget_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+    steps:
+      - name: Say when there is no token
+        if: env.WINGET_TOKEN == ''
+        run: echo "::warning::WINGET_TOKEN is not set, so this release was not sent to winget."
+      - name: Open the winget pull request
+        if: env.WINGET_TOKEN != ''
+        uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: ${{ inputs.winget_id }}
+          version: ${{ needs.release.outputs.version }}
+          release-tag: v${{ needs.release.outputs.version }}
+          installers-regex: '-windows-x64(-unsigned)?\.zip$'
+          token: ${{ env.WINGET_TOKEN }}
+
+  chocolatey:
+    name: Chocolatey
+    needs: release
+    if: needs.release.outputs.version != '' && inputs.choco_id != ''
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+    steps:
+      - name: Say when there is no key
+        if: env.CHOCOLATEY_API_KEY == ''
+        shell: pwsh
+        run: Write-Host '::warning::CHOCOLATEY_API_KEY is not set, so this release was not sent to Chocolatey.'
+      - uses: actions/checkout@v7
+        if: env.CHOCOLATEY_API_KEY != ''
+        with:
+          repository: abooodbah/abooodbah.github.io
+          path: hub
+      - name: Pack and push
+        if: env.CHOCOLATEY_API_KEY != ''
+        shell: pwsh
+        env:
+          ID: ${{ inputs.choco_id }}
+          VERSION: ${{ needs.release.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location "hub/.github/chocolatey/$env:ID"
+          $old = ([xml](Get-Content "$env:ID.nuspec" -Raw)).package.metadata.version
+          gh release download "v$env:VERSION" --repo $env:GITHUB_REPOSITORY --pattern '*-windows-x64*.zip' --dir "$env:RUNNER_TEMP/zip"
+          $zip = @(Get-ChildItem "$env:RUNNER_TEMP/zip" -Filter *.zip)
+          if ($zip.Count -ne 1) { throw "Expected one Windows ZIP, found $($zip.Count)." }
+          $hash = (Get-FileHash $zip[0].FullName -Algorithm SHA256).Hash.ToLower()
+          foreach ($file in @("$env:ID.nuspec", 'tools/chocolateyinstall.ps1')) {
+            $text = (Get-Content $file -Raw).Replace($old, $env:VERSION)
+            $text = [regex]::Replace($text, "(checksum64\s*=\s*')[0-9a-fA-F]{64}", "`${1}$hash")
+            Set-Content $file $text -Encoding utf8 -NoNewline
+          }
+          choco pack "$env:ID.nuspec"
+          if ($LASTEXITCODE -ne 0) { throw 'choco pack failed.' }
+          choco push "$env:ID.$env:VERSION.nupkg" --source https://push.chocolatey.org/ --api-key ($env:CHOCOLATEY_API_KEY -replace '[^\x21-\x7E]', '')
+          if ($LASTEXITCODE -ne 0) { throw 'choco push failed.' }
