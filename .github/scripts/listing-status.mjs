@@ -46,7 +46,10 @@ async function requests() {
     const q = encodeURIComponent(`author:${OWNER} -user:${OWNER} is:${kind}`);
     found.push(...(await pages(`search/issues?q=${q}`)));
   }
-  return found
+  // A token without pull-requests: read gets an answer with the pull requests
+  // silently left out. Fail instead of writing a table that lost them.
+  if (!found.some((item) => item.pull_request)) throw new Error("search returned no pull requests");
+  return [...new Map(found.map((item) => [item.html_url, item])).values()]
     .map((item) => ({ ...item, repo: item.repository_url.split("/repos/")[1] }))
     .filter((item) => APP.test(item.title) && !SKIP.has(item.repo));
 }
